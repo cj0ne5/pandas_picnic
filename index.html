@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pandas Picnic: learn pandas one bite at a time</title>
+  <meta name="description" content="A game for learning to select and summarise data with Python's pandas library. Help pd the panda plan a bamboo picnic.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='22' cy='24' r='16' fill='%23222'/><circle cx='78' cy='24' r='16' fill='%23222'/><circle cx='50' cy='56' r='40' fill='white' stroke='%23222' stroke-width='5'/><ellipse cx='34' cy='54' rx='10' ry='13' fill='%23222'/><ellipse cx='66' cy='54' rx='10' ry='13' fill='%23222'/><ellipse cx='50' cy='74' rx='7' ry='5' fill='%23222'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#0" aria-label="Pandas Picnic home">
+      <svg class="logo-mark" viewBox="0 0 150 140" width="48" height="45" aria-hidden="true">
+        <defs>
+          <pattern id="logo-check" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+            <rect width="20" height="20" fill="#fff"/><rect width="10" height="10" fill="#e25b5b"/><rect x="10" y="10" width="10" height="10" fill="#e25b5b"/>
+          </pattern>
+        </defs>
+        <!-- picnic blanket -->
+        <path d="M6 112 L 118 92 L 146 124 L 30 140 Z" fill="url(#logo-check)" stroke="#b33" stroke-width="3"/>
+        <!-- pd, same drawing as on the map -->
+        <g transform="translate(18 0)">
+          <ellipse cx="60" cy="100" rx="34" ry="28" fill="#fff" stroke="#222" stroke-width="3"/>
+          <ellipse cx="60" cy="92" rx="36" ry="10" fill="#222"/>
+          <ellipse cx="32" cy="108" rx="11" ry="14" fill="#222"/>
+          <ellipse cx="88" cy="108" rx="11" ry="14" fill="#222"/>
+          <ellipse cx="44" cy="124" rx="12" ry="7" fill="#222"/>
+          <ellipse cx="76" cy="124" rx="12" ry="7" fill="#222"/>
+          <circle cx="26" cy="22" r="14" fill="#222"/>
+          <circle cx="94" cy="22" r="14" fill="#222"/>
+          <ellipse cx="60" cy="50" rx="44" ry="38" fill="#fff" stroke="#222" stroke-width="3"/>
+          <ellipse cx="42" cy="48" rx="11" ry="14" fill="#222" transform="rotate(-25 42 48)"/>
+          <ellipse cx="78" cy="48" rx="11" ry="14" fill="#222" transform="rotate(25 78 48)"/>
+          <circle cx="44" cy="46" r="5" fill="#fff"/>
+          <circle cx="76" cy="46" r="5" fill="#fff"/>
+          <circle cx="45" cy="47" r="2.6" fill="#222"/>
+          <circle cx="77" cy="47" r="2.6" fill="#222"/>
+          <ellipse cx="34" cy="64" rx="6" ry="3.5" fill="#ffb3c1" opacity=".8"/>
+          <ellipse cx="86" cy="64" rx="6" ry="3.5" fill="#ffb3c1" opacity=".8"/>
+          <ellipse cx="60" cy="62" rx="6" ry="4" fill="#222"/>
+          <path d="M52 70 Q56 75 60 70 Q64 75 68 70" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span>Pandas <b>Picnic</b></span>
+    </a>
+    <a class="cheat-link" href="https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf" target="_blank" rel="noopener" title="Data Wrangling with pandas cheat sheet (PDF)">📄 Cheat sheet</a>
+    <nav class="level-nav" aria-label="Levels">
+      <button class="nav-btn" id="prev" aria-label="Previous level">&#9664;</button>
+      <button class="level-label" id="level-toggle" aria-expanded="false" aria-controls="level-menu">
+        Level <span id="level-num">0</span> <span class="of">/ <span id="level-count">0</span></span> <span class="caret">&#9662;</span>
+      </button>
+      <button class="nav-btn" id="next" aria-label="Next level">&#9654;</button>
+      <div class="level-menu" id="level-menu" hidden></div>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel left">
+      <h1 id="level-title">Level title</h1>
+      <div id="mission" class="mission"></div>
+      <div id="instructions" class="instructions"></div>
+
+      <div class="editor" id="editor">
+        <div class="editor-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">picnic.py</span></div>
+        <pre class="code-pre"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+grove = pd.read_csv(<span class="st">"grove.csv"</span>, index_col=<span class="st">"patch"</span>)
+</pre>
+        <div class="code-line">
+          <label for="code" class="var"><span id="var-name">lunch</span> = </label>
+          <textarea id="code" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+            placeholder="type pandas code here…" aria-label="Your pandas code"></textarea>
+        </div>
+        <div class="editor-actions">
+          <button id="peek" class="btn ghost" title="Fill in a solution">Show me</button>
+          <button id="feed" class="btn primary">Go, pd! <kbd>Enter</kbd></button>
+        </div>
+      </div>
+
+      <div class="output" id="output" aria-live="polite">
+        <div class="out-label">Output</div>
+        <pre id="out-text" class="out-text muted">Your result will appear here as you type.</pre>
+        <div id="out-chart" class="out-chart" hidden></div>
+        <div id="out-hint" class="out-hint" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel right">
+      <div class="section-title"><span class="st-icon" aria-hidden="true">🗺️</span> The bamboo grove <span class="muted">· where pd goes</span></div>
+      <div class="map" id="map">
+        <svg id="map-svg" viewBox="0 0 720 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the bamboo grove"></svg>
+        <div class="map-layer" id="map-layer"></div>
+        <div class="notebook" id="notebook" hidden></div>
+        <div class="bubble" id="bubble" hidden></div>
+        <div class="pip" id="pip" aria-hidden="true">
+          <svg viewBox="0 0 120 130" width="60" height="65">
+            <g class="pip-body">
+              <ellipse cx="60" cy="100" rx="34" ry="28" fill="#fff" stroke="#222" stroke-width="3"/>
+              <ellipse cx="60" cy="92" rx="36" ry="10" fill="#222"/>
+              <ellipse cx="32" cy="108" rx="11" ry="14" fill="#222"/>
+              <ellipse cx="88" cy="108" rx="11" ry="14" fill="#222"/>
+              <ellipse cx="44" cy="124" rx="12" ry="7" fill="#222"/>
+              <ellipse cx="76" cy="124" rx="12" ry="7" fill="#222"/>
+            </g>
+            <g class="clip">
+              <rect x="40" y="88" width="40" height="34" rx="4" fill="#b07a45" stroke="#222" stroke-width="2.5"/>
+              <rect x="45" y="94" width="30" height="24" rx="2" fill="#fff"/>
+              <path d="M49 101h22M49 106h22M49 111h14" stroke="#7a9" stroke-width="2"/>
+              <rect x="53" y="85" width="14" height="6" rx="2" fill="#888" stroke="#222" stroke-width="1.5"/>
+            </g>
+            <g class="pip-head">
+              <circle cx="26" cy="22" r="14" fill="#222"/>
+              <circle cx="94" cy="22" r="14" fill="#222"/>
+              <circle cx="26" cy="22" r="6" fill="#555"/>
+              <circle cx="94" cy="22" r="6" fill="#555"/>
+              <ellipse cx="60" cy="50" rx="44" ry="38" fill="#fff" stroke="#222" stroke-width="3"/>
+              <ellipse cx="42" cy="48" rx="11" ry="14" fill="#222" transform="rotate(-25 42 48)"/>
+              <ellipse cx="78" cy="48" rx="11" ry="14" fill="#222" transform="rotate(25 78 48)"/>
+              <circle cx="44" cy="46" r="5" fill="#fff"/>
+              <circle cx="76" cy="46" r="5" fill="#fff"/>
+              <circle cx="45" cy="47" r="2.6" fill="#222"/>
+              <circle cx="77" cy="47" r="2.6" fill="#222"/>
+              <ellipse cx="34" cy="64" rx="6" ry="3.5" fill="#ffb3c1" opacity=".8"/>
+              <ellipse cx="86" cy="64" rx="6" ry="3.5" fill="#ffb3c1" opacity=".8"/>
+              <ellipse cx="60" cy="62" rx="6" ry="4" fill="#222"/>
+              <path class="mouth-closed" d="M52 70 Q56 75 60 70 Q64 75 68 70" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse class="mouth-open" cx="60" cy="74" rx="7" ry="6" fill="#7a1f2b" stroke="#222" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="section-title table-title"><span class="st-icon" aria-hidden="true">📒</span> <code>grove</code> <span class="muted" id="grove-shape">· what pd knows (a DataFrame)</span></div>
+      <div class="field-wrap">
+        <div class="field" id="field" role="table" aria-label="The grove DataFrame"></div>
+      </div>
+      <div class="legend">
+        <span><i class="sw target"></i> pd wants this</span>
+        <span><i class="sw picked"></i> Your selection</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="win-bar" id="win-bar" hidden>
+    <span id="win-text">Delicious!</span>
+    <button class="btn primary" id="win-next">Next level &#9654;</button>
+  </div>
+
+  <footer class="foot">
+    <p>
+      Inspired by <a href="https://flexboxfroggy.com/" target="_blank" rel="noopener">Flexbox Froggy</a>
+      and <a href="https://cssgridgarden.com/" target="_blank" rel="noopener">CSS Grid Garden</a>.
+    </p>
+    <p>
+      Learn more:
+      <a href="https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf" target="_blank" rel="noopener">Data Wrangling with pandas cheat sheet (PDF)</a>
+      · <a href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener">10 minutes to pandas</a>
+      · <a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener">pandas documentation</a>
+    </p>
+    <p class="foot-small">
+      Pandas Picnic runs a subset of pandas right in your browser. Jump to any level with the menu at the top. Nothing is saved.
+    </p>
+  </footer>
+
+  <script src="js/pandas-lite.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
